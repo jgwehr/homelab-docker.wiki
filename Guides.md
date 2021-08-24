@@ -3,3 +3,6 @@
 ### Huge Guide to Portainer for Beginners
 https://codeopolis.com/posts/beginners-guide-to-portainer/
 Interacting and managing Portainer after it's installed
+
+### Ultimate Smart Home Media Server with Docker and Ubuntu
+https://www.smarthomebeginner.com/docker-home-media-server-2018-basic/
