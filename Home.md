@@ -6,4 +6,12 @@ Welcome to the homelab-docker wiki!
 1. `sudo usermod -aG docker ${USER}`
 
 ### Configure Environment Variables
-1. 
+_These environmental variables will be referred using {} throughout the docker compose file. You do not need to replace them. Their values will be automatically pulled from the environment file that we created / edited above._
+1. execute `id` to learn the UID (user ID) and GID (group ID)
+1. execute `cd ~ ; pwd` to learn the User Directory
+1. modify `/etc/environment`
+1. set `PUID=` to the UID value from (1) above
+1. set `PGID=` to the GID value from (1) above
+1. set the `TZ=` to the [database name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+1. set `USERDIR=` to the directory value from (2) above
+1. pick a password for `MYSQL_ROOT_PASSWORD`
