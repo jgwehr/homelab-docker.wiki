@@ -15,3 +15,9 @@ _These environmental variables will be referred using {} throughout the docker c
 1. set the `TZ=` to the [database name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 1. set `USERDIR=` to the directory value from (2) above
 1. pick a password for `MYSQL_ROOT_PASSWORD`
+
+### Create a Docker folder for apps, etc
+1. `mkdir ~/docker`
+1. These permissions are wide open, and should be reviewed for security
+   1. `sudo setfacl -Rdm g:docker:rwx ~/docker`
+   1. `sudo chmod -R 775 ~/docker`
