@@ -16,8 +16,28 @@ _These environmental variables will be referred using {} throughout the docker c
 1. set `USERDIR=` to the directory value from (2) above
 1. pick a password for `MYSQL_ROOT_PASSWORD`
 
+
 ### Create a Docker folder for apps, etc
 1. `mkdir ~/docker`
 1. These permissions are wide open, and should be reviewed for security
    1. `sudo setfacl -Rdm g:docker:rwx ~/docker`
    1. `sudo chmod -R 775 ~/docker`
+
+
+## Quality of Life
+
+```# /etc/bash_aliases
+# Aliases in this file are available to all users
+# To install for one user place in ~/.bash_aliases
+
+# Tail last 50 lines of docker logs
+alias dtail='docker logs -tf --tail='50' '
+
+# Shorthand, customise docker-compose.yaml location as needed
+alias dcp='docker-compose -f ~/docker-compose.yaml '
+
+# Remove unused images (useful after an upgrade)
+alias dprune='docker image prune'
+
+# Remove unused images, unused networks *and data* (use with care)
+alias dprunesys='docker system prune --all'```
