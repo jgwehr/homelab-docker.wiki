@@ -23,7 +23,7 @@ _These environmental variables will be referred using {} throughout the docker c
 
 ### SSL Certs
 1. After Caddyfile has ran successfully, a root.crt is created
-1. This needs to be copied from  `<CONFIGDIR>/caddy/pki/authorities/local/` into `/etc/ssl/certs` (or as described by the Caddyfile)
+1. This needs to be copied from  `<CONFIGDIR>/caddy/pki/authorities/local/` into `<CADDYDIR>` (or as described by the Caddyfile)
 
 
 ## Quality of Life
