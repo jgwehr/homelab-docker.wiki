@@ -2,6 +2,11 @@ Welcome to the homelab-docker wiki!
 
 
 ## Install Steps
+### Lay the foundation
+1. `sudo apt install git`
+1. `git global --global user.name "your name"
+1. `git global --global user.email "youremail@domain.com"
+
 ### Assign the user to the Docker Group
 1. `sudo usermod -aG docker ${USER}`
 
