@@ -8,9 +8,11 @@ Welcome to the homelab-docker wiki!
 1. `git global --global user.email "youremail@domain.com"`
 1. `git clone https://github.com/jgwehr/homelab-docker.git Docker` *Stores the local contents in a directory named `Docker`*
 
-### Install Doccker
+### Install Docker
 1. [Instructions](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository) for Ubuntu 20LTS
 1. Assign the user to the Docker Group: `sudo usermod -aG docker ${USER}`
+1. Start on boot: `sudo systemctl enable docker.service`
+1. Start on boot: `sudo systemctl enable containerd.service`
 
 ### Configure Environment Variables
 _These environmental variables will be referred using {} throughout the docker compose file. You do not need to replace them. Their values will be automatically pulled from the environment file that we created / edited above._
