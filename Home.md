@@ -2,11 +2,22 @@ Welcome to the homelab-docker wiki!
 
 
 ## Install Steps
-### Lay the foundation
+### Lay the foundation with Git
 1. `sudo apt install git`
 1. `git global --global user.name "your name"`
 1. `git global --global user.email "youremail@domain.com"`
 1. `git clone https://github.com/jgwehr/homelab-docker.git Docker` *Stores the local contents in a directory named `Docker`*
+
+### Install Doccker
+*[Instructions](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository) for Ubuntu 20LTS*
+```
+sudo apt install \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    gnupg \
+    lsb-release
+```
 
 ### Assign the user to the Docker Group
 1. `sudo usermod -aG docker ${USER}`
