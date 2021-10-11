@@ -6,6 +6,7 @@ Welcome to the homelab-docker wiki!
 1. `sudo apt install git`
 1. `git global --global user.name "your name"`
 1. `git global --global user.email "youremail@domain.com"`
+1. `git clone https://github.com/jgwehr/homelab-docker.git Docker` *Stores the local contents in a directory named `Docker`*
 
 ### Assign the user to the Docker Group
 1. `sudo usermod -aG docker ${USER}`
