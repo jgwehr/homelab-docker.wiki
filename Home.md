@@ -14,6 +14,9 @@ Welcome to the homelab-docker wiki!
 1. Start on boot: `sudo systemctl enable docker.service`
 1. Start on boot: `sudo systemctl enable containerd.service`
 
+## Install Docker Compose
+1. [Instructions](https://docs.docker.com/compose/install/#install-compose-on-linux-systems) for Ubuntu 20LTS
+
 ### Configure Environment Variables
 _These environmental variables will be referred using {} throughout the docker compose file. You do not need to replace them. Their values will be automatically pulled from the environment file that we created / edited above._
 1. execute `id` to learn the UID (user ID) and GID (group ID)
