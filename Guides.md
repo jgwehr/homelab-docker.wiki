@@ -9,3 +9,6 @@ Interacting and managing Portainer after it's installed
 
 ### Ultimate Smart Home Media Server with Docker and Ubuntu
 https://www.smarthomebeginner.com/docker-home-media-server-2018-basic/
+
+### Recommended Folder Structure
+https://trash-guides.info/Hardlinks/How-to-setup-for/Docker/
