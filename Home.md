@@ -6,6 +6,7 @@ Welcome to the homelab-docker wiki!
 1. `sudo apt install git`
 1. `git global --global user.name "your name"`
 1. `git global --global user.email "youremail@domain.com"`
+1. `cd ~`
 1. `git clone https://github.com/jgwehr/homelab-docker.git Docker` *Stores the local contents in a directory named `Docker`*
 
 ### Install Docker
@@ -22,21 +23,16 @@ Welcome to the homelab-docker wiki!
 1. No action (TBD) for **Finalized Media**: `/media/$USER`
 
 
-### Configure Environment Variables
-_These environmental variables will be referred using {} throughout the docker compose file. You do not need to replace them. Their values will be automatically pulled from the environment file that we created / edited above._
+## Configuring
+### User and Group IDs for .env
 1. execute `id` to learn the UID (user ID) and GID (group ID)
 1. execute `cd ~ ; pwd` to learn the User Directory
-1. modify `/etc/environment`
+1. Steps below TBD
 1. set `PUID=` to the UID value from (1) above
 1. set `PGID=` to the GID value from (1) above
 1. set the `TZ=` to the [database name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 1. set `USERDIR=` to the directory value from (2) above
 
-### Create a Docker folder for apps, etc
-1. `mkdir ~/docker`
-1. These permissions are wide open, and should be reviewed for security
-   1. `sudo setfacl -Rdm g:docker:rwx ~/docker`
-   1. `sudo chmod -R 775 ~/docker`
 
 ### SSL Certs
 1. After Caddyfile has ran successfully, a root.crt is created
