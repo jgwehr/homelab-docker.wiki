@@ -12,3 +12,8 @@ https://www.smarthomebeginner.com/docker-home-media-server-2018-basic/
 
 ### Recommended Folder Structure
 https://trash-guides.info/Hardlinks/How-to-setup-for/Docker/
+
+# Security
+
+### Crowdsec
+- Implementation with Docker-Compose example: https://github.com/crowdsecurity/example-docker-compose
