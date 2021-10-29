@@ -16,4 +16,4 @@ https://trash-guides.info/Hardlinks/How-to-setup-for/Docker/
 # Security
 
 ### Crowdsec
-- Implementation with Docker-Compose example: https://github.com/crowdsecurity/example-docker-compose
+- Implementation with Docker-Compose example: https://crowdsec.net/secure-docker-compose-stacks-with-crowdsec/
