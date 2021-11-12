@@ -11,6 +11,7 @@ Interacting and managing Portainer after it's installed
 https://www.smarthomebeginner.com/docker-home-media-server-2018-basic/
 
 ### Recommended Folder Structure
+https://wiki.servarr.com/docker-guide
 https://trash-guides.info/Hardlinks/How-to-setup-for/Docker/
 
 # Security
