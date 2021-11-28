@@ -25,6 +25,10 @@ Welcome to the homelab-docker wiki!
    1. `mkdir ~/data/media`
    1. `mkdir ~/data/media/audiobooks`
    1. `mkdir ~/data/media/music`
+   1. `mkdir ~/data/media/pictures`
+   1. `mkdir ~/data/media/podcasts`
+   1. `mkdir ~/data/media/movies`
+   1. `mkdir ~/data/media/tv`
 
 
 ## Configuring
