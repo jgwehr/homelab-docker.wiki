@@ -20,7 +20,11 @@ Welcome to the homelab-docker wiki!
 
 ### Prepare File System
 1. Create the **Persistent Data and Configuration** directory: `mkdir ~/server`
-1. No action (TBD) for **Finalized Media**: `/media/$USER`
+1. Create the **Media Storage** directories: 
+   1. `mkdir ~/data`
+   1. `mkdir ~/data/media`
+   1. `mkdir ~/data/media/audiobooks`
+   1. `mkdir ~/data/media/music`
 
 
 ## Configuring
