@@ -4,3 +4,4 @@
 * Linux Server documentation. Note, for some reason, the configuration for Jellyfin is VERY different from the official image: https://github.com/linuxserver/docker-jellyfin
 * Solid example with traefik and many other services (*arr): https://github.com/subdavis/selfhosted/blob/2c958f18ad4a58586fec64c2821dff1b41bab284/docker-compose.yml
 * Good explanation of variables: https://www.reddit.com/r/jellyfin/comments/erccwn/jellyfin_on_docker_for_dummies/
+* Raspberry Pi optimization: https://www.reddit.com/r/jellyfin/comments/ei6ew6/rpi4_hardware_acceleration_guide/
