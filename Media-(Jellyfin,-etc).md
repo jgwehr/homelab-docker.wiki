@@ -2,3 +2,4 @@
 * Official Install documentation: https://jellyfin.org/docs/general/administration/installing.html
 * https://cyberhost.uk/how-to-self-host-jellyfin/
 * Linux Server documentation. Note, for some reason, the configuration for Jellyfin is VERY different from the official image: https://github.com/linuxserver/docker-jellyfin
+* Solid example with traefik and many other services (*arr): https://github.com/subdavis/selfhosted/blob/2c958f18ad4a58586fec64c2821dff1b41bab284/docker-compose.yml
