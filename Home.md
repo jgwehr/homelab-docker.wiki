@@ -21,14 +21,8 @@ Welcome to the homelab-docker wiki!
 ### Prepare File System
 1. Create the **Persistent Data and Configuration** directory: `mkdir ~/server`
 1. Create the **Media Storage** directories: 
-   1. `mkdir ~/data`
-   1. `mkdir ~/data/media`
-   1. `mkdir ~/data/media/audiobooks`
-   1. `mkdir ~/data/media/music`
-   1. `mkdir ~/data/media/pictures`
-   1. `mkdir ~/data/media/podcasts`
-   1. `mkdir ~/data/media/movies`
-   1. `mkdir ~/data/media/tv`
+ 
+`mkdir -p ~/{docker,server/{cache,config,logs},data/{media/{audiobooks,music,pictures,podcasts,movies,tv},downloads/{complete/{audiobooks,music,podcasts,movies,tv},incomplete/{audiobooks,music,movies,tv},torrents/{audiobooks,music,movies,tv}}}}`
 
 
 ## Configuring
@@ -45,6 +39,15 @@ Welcome to the homelab-docker wiki!
 ### SSL Certs
 1. After Caddyfile has ran successfully, a root.crt is created
 1. This needs to be copied from  `<CONFIGDIR>/caddy/pki/authorities/local/` into `<CADDYDIR>` (or as described by the Caddyfile)
+
+### Signing up for CrowdSec Console
+1. Create an account https://app.crowdsec.net
+2. Generate a `unique-registeration-key` on the website.
+3. Request the CrowdSec container to register online credentials: `docker exec crowdsec cscli capi register`
+4. Restart the container
+5. Enroll: `docker exec crowdsec cscli console enroll unique-registeration-key`
+6. Return the website, and Accept the registration of this instance
+
 
 
 ## Quality of Life
