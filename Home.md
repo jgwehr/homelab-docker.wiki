@@ -40,7 +40,16 @@ Welcome to the homelab-docker wiki!
 1. After Caddyfile has ran successfully, a root.crt is created
 1. This needs to be copied from  `<CONFIGDIR>/caddy/pki/authorities/local/` into `<CADDYDIR>` (or as described by the Caddyfile)
 
-### Signing up for CrowdSec Console
+### Registering the Caddy Bouncer for Crowdsec
+At this time, it's not possible for the bouncer (configured into the Caddy container) to negotiate the Crowdsec Local API token. Thus, we must have everything up and running, register it, reconfigure the Caddyfile, and then restart.
+1. Confirm the status of your Bouncers: `docker exec crowdsec cscli bouncers list`. Should be empty if first install
+2. Per https://github.com/hslatman/caddy-crowdsec-bouncer, run `docker exec crowdsec cscli bouncers add caddy-bouncer`
+3. Copy the generated API Key from the terminal
+4. Paste this key into .env `BOUNCER_CADDY_TOKEN`. Save.
+5. `docker-compose down`
+6. `docker-compose up -d`
+
+### (Optional) Signing up for CrowdSec Console
 1. Create an account https://app.crowdsec.net
 2. Generate a `unique-registeration-key` on the website.
 3. Request the CrowdSec container to register online credentials: `docker exec crowdsec cscli capi register`
