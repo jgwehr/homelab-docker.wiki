@@ -18,11 +18,8 @@ Welcome to the homelab-docker wiki!
 ### Install Docker Compose
 1. [Instructions](https://docs.docker.com/compose/install/#install-compose-on-linux-systems) for Ubuntu 20LTS
 
-### Prepare File System
-1. Create the **Persistent Data and Configuration** directory: `mkdir ~/server`
-1. Create the **Media Storage** directories: 
- 
-`mkdir -p ~/{docker,server/{cache,config,logs},data/{media/{audiobooks,music,pictures,podcasts,movies,tv},downloads/{complete/{audiobooks,music,podcasts,movies,tv},incomplete/{audiobooks,music,movies,tv},torrents/{audiobooks,music,movies,tv}}}}`
+### Prepare File System 
+`mkdir -p ~/{docker,server/{db,cache,config,logs},data/{media/{audiobooks,music,pictures,podcasts,movies,tv},downloads/{complete/{audiobooks,music,podcasts,movies,tv},incomplete/{audiobooks,music,movies,tv},torrents/{audiobooks,music,movies,tv}}}}`
 
 
 ## Configuring
@@ -35,10 +32,17 @@ Welcome to the homelab-docker wiki!
 1. set the `TZ=` to the [database name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 1. set `USERDIR=` to the directory value from (2) above
 
+### Readable system logs
+Crowdsec needs read access to protect the system from ... system-level things. Such as SSH attacks. The related logs are not world readable. And, as of yet, I don't have a good grasp on groups/users to do this more elegantly. Thus:
+[NEEDS REVIEW]
+1. `cd /var/logs`
+2. `ls -l auth.log` should show something like -rw-r----- syslog adm
+3. `chmod o+r auth.log` will grant (r)ead access to "others"
+
 
 ### SSL Certs
 1. After Caddyfile has ran successfully, a root.crt is created
-1. This needs to be copied from  `<CONFIGDIR>/caddy/pki/authorities/local/` into `<CADDYDIR>` (or as described by the Caddyfile)
+1. [NEEDS REVIEW] This needs to be copied from  `<CONFIGDIR>/caddy/pki/authorities/local/` into `<CADDYDIR>` (or as described by the Caddyfile)
 
 ### Registering the Caddy Bouncer for Crowdsec
 At this time, it's not possible for the bouncer (configured into the Caddy container) to negotiate the Crowdsec Local API token. Thus, we must have everything up and running, register it, reconfigure the Caddyfile, and then restart.
