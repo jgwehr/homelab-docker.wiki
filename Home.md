@@ -36,7 +36,8 @@ Welcome to the homelab-docker wiki!
 1. execute `useradd jellyfin`
 1. execute `id jellyfin` to learn it's new uid and gid. You can, alternatively, assign this using `useradd -u #### jellyfin`
 1. the uid and gid need to be provided to the .env file as UID_JELLYFIN and GID_JELLYFIN
-1. execute `usermod -aG video jellyfin` to enable access to video rendering devices
+1. execute `usermod -aG render jellyfin` to enable access to video rendering devices
+1. the gid of this "render" group should be provided to the .env file as GID_HARDWAREACC
 
 
 ### Readable system logs
