@@ -32,12 +32,17 @@ Welcome to the homelab-docker wiki!
 1. set the `TZ=` to the [database name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 1. set `USERDIR=` to the directory value from (2) above
 
-### Hardware Acceleration for Jellyfin (also, good user-per-container permissions)
+### CPU Hardware Acceleration for Jellyfin (also, good user-per-container permissions)
 1. execute `useradd jellyfin`
 1. execute `id jellyfin` to learn it's new uid and gid. You can, alternatively, assign this using `useradd -u #### jellyfin`
 1. the uid and gid need to be provided to the .env file as UID_JELLYFIN and GID_JELLYFIN
 1. execute `usermod -aG render jellyfin` to enable access to video rendering devices
 1. the gid of this "render" group should be provided to the .env file as GID_HARDWAREACC
+1. Within Jellyfin > Admin > Dashboard > Playback, you should then enable "Video Acceleration API (VAAPI)" for **Transcoding**
+    1. I've had success checking "H264, HEVC, VC1" with an i7-2600. Better processors or GPUs are outside the scope of this wiki, since I don't have them.
+    1. VAAPI support can be understood here: https://01.org/linuxmedia/vaapi
+    1. For newer CPUs, it's likely that Intel QuickSync is a better type of acceleration.
+
 
 
 ### Readable system logs
