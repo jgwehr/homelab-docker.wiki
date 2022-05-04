@@ -32,6 +32,13 @@ Welcome to the homelab-docker wiki!
 1. set the `TZ=` to the [database name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 1. set `USERDIR=` to the directory value from (2) above
 
+### Hardware Acceleration for Jellyfin (also, good user-per-container permissions)
+1. execute `useradd jellyfin`
+1. execute `id jellyfin` to learn it's new uid and gid. You can, alternatively, assign this using `useradd -u #### jellyfin`
+1. the uid and gid need to be provided to the .env file as UID_JELLYFIN and GID_JELLYFIN
+1. execute `usermod -aG video jellyfin` to enable access to video rendering devices
+
+
 ### Readable system logs
 Crowdsec needs read access to protect the system from ... system-level things. Such as SSH attacks. The related logs are not world readable. And, as of yet, I don't have a good grasp on groups/users to do this more elegantly. Thus:
 [NEEDS REVIEW]
