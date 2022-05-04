@@ -7,5 +7,9 @@
 * Raspberry Pi optimization: https://www.reddit.com/r/jellyfin/comments/ei6ew6/rpi4_hardware_acceleration_guide/
 * For some nefarious reason, the container will create its new cache and config folders as `root` even when `user: UID:GID` is passed as an environment variable. So until I can figure that out, the remedy is to CHOWN both `~/server/cache/jellyfin` and `~/server/config/jellyfin` to the docker UID:GID
 
+## Hardware Acceleration
+* https://github.com/Intel-Media-SDK/MediaSDK#media-sdk-support-matrix
+* https://github.com/oneapi-src/oneVPL
+
 #Radarr & Sonaar
 - Configuration: https://chanfrv.github.io/mediaserver/mediaserver.html
