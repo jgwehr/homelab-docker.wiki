@@ -43,6 +43,9 @@ Welcome to the homelab-docker wiki!
     1. VAAPI support can be understood here: https://01.org/linuxmedia/vaapi
     1. For newer CPUs, it's likely that Intel QuickSync is a better type of acceleration.
 
+#### What version of ffmpeg is my container running?
+`docker exec jellyfin apt list | grep ffmpeg`
+
 
 
 ### Readable system logs
