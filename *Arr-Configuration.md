@@ -1,6 +1,18 @@
 # qBittorrent
 https://trash-guides.info/Downloaders/qBittorrent/Basic-Setup/
-1. Set Options > Advanced > Network Interface to "proton0"
+## Downloads
+1. Set Options > Advanced > Network Interface to "proton0" ?
+1. Delete the .torrent file after it has been added to qBittorrent.\
+1. Enable Pre-allocated space
+1. Set "Default Torrent Management Mode" = Automatic
+1. Set "Default Save Path" = `/data/downloads`
+1. Save
+## Connections
+1. Peer connection to TCP
+1. NEED TO FIGURE OUT: how to get protonvpn port? automatic would be incredible
+
+
+
 # Radarr
 * **Create a username and password**: Settings --> General --> Security --> Authentication --> Choose Forms --> Set Username and Password--> Save changes.
 
