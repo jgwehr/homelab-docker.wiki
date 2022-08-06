@@ -23,9 +23,10 @@ https://trash-guides.info/Downloaders/qBittorrent/Basic-Setup/
 1. Port use default, or align to your settings in .env `PORT_TORRENT_UI`
 1. Username and Password (default is admin/adminadmin
 1. Test --> If test is successful, save.
+
 ## Media Management
 * Set to Rename Movies: `{Movie TitleThe} ({Release Year}) {Quality Title} {MediaInfo Simple}
-* Add Root Folder of ....?
+* Add Root Folder of `/data`
 
 # Prowlarr
 ## Add Indexers
