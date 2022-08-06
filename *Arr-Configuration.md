@@ -1,7 +1,10 @@
 # qBittorrent
+https://trash-guides.info/Downloaders/qBittorrent/Basic-Setup/
 1. Set Options > Advanced > Network Interface to "proton0"
 # Radarr
 * **Create a username and password**: Settings --> General --> Security --> Authentication --> Choose Forms --> Set Username and Password--> Save changes.
+
+
 ## Add Download Client
 1. Setting --> Download clients --> Add download clients (+) --> Choose qBittorrent from options
 1. Add name
