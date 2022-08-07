@@ -10,18 +10,35 @@ https://trash-guides.info/Downloaders/qBittorrent/Basic-Setup/
 ## Connections
 1. Peer connection to TCP
 1. NEED TO FIGURE OUT: how to get protonvpn port? automatic would be incredible
+## BitTorrent
+1. Configure Seeding Limits as desired, but ensure "then" = "Pause". See below:
+>In qB, set it to pause/stop when share ratio is met. In Sonarr/Radarr, enable Complete Download Handler and Failed Download Handler and enable Remove on both. That way, when torrents are done they'll pause and then Sonarr/Radarr will remove them after they've imported.
 
 
 
 # Radarr
 * **Create a username and password**: Settings --> General --> Security --> Authentication --> Choose Forms --> Set Username and Password--> Save changes.
 
+## Add Download Client
+1. Setting --> Download clients --> Add download clients (+) --> Choose qBittorrent from options
+1. Add name
+1. Port use default, or align to your settings in .env `PORT_TORRENT_UI`
+1. Username and Password (default is admin/adminadmin)
+1. Test --> If test is successful, save.
+
+## Media Management
+* Set to Rename Movies: `{Movie TitleThe} ({Release Year}) {Quality Title} {MediaInfo Simple}
+* Add Root Folder of `/data`
+
+
+# Sonarr
+* **Create a username and password**: Settings --> General --> Security --> Authentication --> Choose Forms --> Set Username and Password--> Save changes.
 
 ## Add Download Client
 1. Setting --> Download clients --> Add download clients (+) --> Choose qBittorrent from options
 1. Add name
 1. Port use default, or align to your settings in .env `PORT_TORRENT_UI`
-1. Username and Password (default is admin/adminadmin
+1. Username and Password (default is admin/adminadmin)
 1. Test --> If test is successful, save.
 
 ## Media Management
@@ -33,4 +50,8 @@ https://trash-guides.info/Downloaders/qBittorrent/Basic-Setup/
 ## Add Application: "Radarr"
 * Sync Level = "Add and Remove Only"
 * Prowlarr Server = use default, or align to your settings in .env `PORT_PROWLARR_UI`
-* API Key = get this from **Radarr **> Settings > General
+* API Key = get this from **Radarr**> Settings > General
+## Add Application: "Sonarr"
+* Sync Level = "Add and Remove Only"
+* Prowlarr Server = use default, or align to your settings in .env `PORT_PROWLARR_UI`
+* API Key = get this from **Sonaarr**> Settings > General
