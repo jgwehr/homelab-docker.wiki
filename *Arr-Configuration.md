@@ -7,13 +7,17 @@ https://trash-guides.info/Downloaders/qBittorrent/Basic-Setup/
 1. Set "Default Torrent Management Mode" = Automatic
 1. Set "Default Save Path" = `/data/downloads`
 1. Save
+
 ## Connections
 1. Peer connection to TCP
 1. NEED TO FIGURE OUT: how to get protonvpn port? automatic would be incredible
+
 ## BitTorrent
 1. Configure Seeding Limits as desired, but ensure "then" = "Pause". See below:
 >In qB, set it to pause/stop when share ratio is met. In Sonarr/Radarr, enable Complete Download Handler and Failed Download Handler and enable Remove on both. That way, when torrents are done they'll pause and then Sonarr/Radarr will remove them after they've imported.
 
+## Sanity
+An awesome resource to reassure your VPN is working: http://torguard.net/checkmytorrentipaddress.php
 
 
 # Radarr
