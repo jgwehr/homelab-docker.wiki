@@ -1,4 +1,9 @@
-For Installation, etc see:
+# Installation
+These steps may need to be followed as part of regular maintenance as well. So far, Crowdsec seems to have "forgotten" enrollment and Bouncers over time. Though, new images may be at fault.
+
+1. tbd
+1. Enroll in Console
+
 
 # Updating
 `docker exec crowdsec cscli hub update`
