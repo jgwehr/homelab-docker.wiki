@@ -16,6 +16,9 @@ https://trash-guides.info/Downloaders/qBittorrent/Basic-Setup/
 1. Configure Seeding Limits as desired, but ensure "then" = "Pause". See below:
 >In qB, set it to pause/stop when share ratio is met. In Sonarr/Radarr, enable Complete Download Handler and Failed Download Handler and enable Remove on both. That way, when torrents are done they'll pause and then Sonarr/Radarr will remove them after they've imported.
 
+## Advanced
+1. Network Interface = "wg0". This should be the wireguard profile you set up.
+
 ## Sanity
 An awesome resource to reassure your VPN is working: http://torguard.net/checkmytorrentipaddress.php
 
