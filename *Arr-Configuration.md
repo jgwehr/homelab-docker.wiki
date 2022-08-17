@@ -62,3 +62,10 @@ An awesome resource to reassure your VPN is working: http://torguard.net/checkmy
 * Sync Level = "Add and Remove Only"
 * Prowlarr Server = use default, or align to your settings in .env `PORT_PROWLARR_UI`
 * API Key = get this from **Sonaarr**> Settings > General
+
+# JellySeer
+1. Access the app at `localhost:${PORT_HTPC_REQUESTS}`
+1. Provide the url, `localhost:${PORT_HTPC_HTTP}`
+1. Provide the admin/password. Email appears to be "decide right now" as jellyfin doesn't have this.
+1. Add Radarr.  
+   1. 
