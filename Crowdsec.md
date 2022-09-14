@@ -26,8 +26,7 @@ In my experience, Crowdsec offers no shortage of opportunities to explore how th
 
 ## Verifying a Local API Token works
 Install cURL. Confusingly, this requires a few steps:
-* `docker  exec -it crowdsec /bin/sh` to reach the bash
-* `apk add curl` to install curl
+* `docker  exec crowdsec apk add curl` to install curl
 * `curl  -H "X-Api-Key: <YOUR_KEY>" -I localhost:8080/v1/decisions` Note: you're inside the container so :8080 is the correct port.
 This curl will return 200 on success or 403 on failure.
 
