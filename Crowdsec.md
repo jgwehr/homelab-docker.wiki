@@ -14,6 +14,7 @@ These steps may need to be followed as part of regular maintenance as well. So f
 * https://github.com/hslatman/caddy-crowdsec-bouncer/tree/main
 * https://github.com/crowdsecurity/hub/blob/master/collections/crowdsecurity/caddy.yaml
 * https://github.com/crowdsecurity/hub/blob/master/collections/timokoessler/uptime-kuma.yaml
+* https://hub.crowdsec.net/author/crowdsecurity/collections/pgsql
 
 # Metrics
 `docker exec crowdsec cscli metrics`
