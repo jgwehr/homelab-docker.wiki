@@ -24,6 +24,11 @@ sudo chown arm:arm /mnt/dev/sr*
 1. Correct mnt volumes
 1. Provide the `--cputset-cpus`. Reserve at least one core for the rest of things. To learn how many you have, `cat /proc/cpuinfo`
 
+
+## Configure Notifications
+1. edit /staticonfig/automatic-ripping-machine/apprise.yaml according to instructions here https://github.com/automatic-ripping-machine/automatic-ripping-machine/wiki/apprise.yaml
+
+
 ## Start up 
 > You will then need to visit http://WEBSERVER_IP:PORT/setup This will create the db file and folders, it will also create an admin account and password. An admin account is required to view rips and settings. A default one has been created for you.
 
