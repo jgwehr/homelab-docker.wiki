@@ -22,7 +22,7 @@ sudo chown arm:arm /mnt/dev/sr*
    1. `RIPPING_UID` = uid(ripper)
    1. `RIPPING_GID` = gid(ripping)
 1. Correct mnt volumes
-1. Provide the `--cputset-cpus`. Reserve at least one core for the rest of things.
+1. Provide the `--cputset-cpus`. Reserve at least one core for the rest of things. To learn how many you have, `cat /proc/cpuinfo`
 
 ## Start up 
 > You will then need to visit http://WEBSERVER_IP:PORT/setup This will create the db file and folders, it will also create an admin account and password. An admin account is required to view rips and settings. A default one has been created for you.
