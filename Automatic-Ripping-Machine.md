@@ -1,5 +1,17 @@
 ## Add new User and Group for the Automatic Ripping Machine
 1. `groupadd ripping` I've changed the default (ARM) to avoid ambiguity. "ARM" has it's own meaning in the server/self-hosted space.
 1. `useradd -m ripper -g ripping`
-1. `passwd arm`
-1. `usermod -aG cdrom,video arm` Add this user  to various groups
+1. `passwd arm` You're then prompted to set a password. For random, try `openssl rand -base64 32`
+1. `usermod -aG cdrom,video ripper` Add this user  to various groups
+
+## Add mnt folders
+```batch
+for dev in /dev/sr?; do
+    sudo mkdir -p "/mnt$dev"
+done
+sudo chown arm:arm /mnt/dev/sr*
+```
+1. This script is effectively creating a "/mnt/dev/sr0", "/mnt/dev/sr0" directory for each device you have. You can replicate this manually:
+   1. `ls /dev/sr?`. In my case this returns only sr0
+   1. `mkdir -p "/mnt/dev/sr0"`
+1. `sudo chown ripper:ripping /mnt/dev/sr*`
