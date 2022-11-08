@@ -1,8 +1,8 @@
 ## Add new User and Group for the Automatic Ripping Machine
-1. `groupadd ripping` I've changed the default (ARM) to avoid ambiguity. "ARM" has it's own meaning in the server/self-hosted space.
-1. `useradd -m ripper -g ripping`
-1. `passwd arm` You're then prompted to set a password. For random, try `openssl rand -base64 32`
-1. `usermod -aG cdrom,video ripper` Add this user  to various groups
+1. Create a new Group: `groupadd ripping` _I've changed the default (ARM) to avoid ambiguity. "ARM" has it's own meaning in the server/self-hosted space._
+1. Create a new User: `useradd -m ripper -g ripping`
+1. `passwd arm` You're then prompted to set a password. _For random, try `openssl rand -base64 32`_
+1.  Add this user to system-level groups: `usermod -aG cdrom,video,render ripper`
 
 ## Add mnt folders
 ```batch
