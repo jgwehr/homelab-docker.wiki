@@ -28,6 +28,10 @@ sudo chown arm:arm /mnt/dev/sr*
 ## Configure Notifications
 1. edit /staticonfig/automatic-ripping-machine/apprise.yaml according to instructions here https://github.com/automatic-ripping-machine/automatic-ripping-machine/wiki/apprise.yaml
 
+## Configure ARM
+1. Get an API Key for http://omdbapi.com/. Provide that here: `OMDB_API_KEY: ""`
+1. Get an API Key for https://www.themoviedb.org/. Provide that here: `TMDB_API_KEY: ""`
+
 
 ## Start up 
 > You will then need to visit http://WEBSERVER_IP:PORT/setup This will create the db file and folders, it will also create an admin account and password. An admin account is required to view rips and settings. A default one has been created for you.
