@@ -44,6 +44,9 @@ While there is a way to provide these as files, I found it way easier to just us
 1. Click **Ripper Settings**
 1. Get an API Key for http://omdbapi.com/. Provide that for: `OMDB_API_KEY`
 1. Get an API Key for https://www.themoviedb.org/. Provide that for: `TMDB_API_KEY`
-1. Put this in the `APPRISE` key: `/home/arm/apprise.yaml`
+1. Put this in the `APPRISE` key: `/etc/arm/config/apprise.yaml`
+1. I've had issues with a DVD being transcoded twice. Set `MAX_CONURRENT_TRANSCODES` to 1
+1. If you're not having ripping issues, change `LOGLEVEL` to WARNING or ERROR
+
 
 
