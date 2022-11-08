@@ -24,18 +24,26 @@ sudo chown arm:arm /mnt/dev/sr*
 1. Correct mnt volumes
 1. Provide the `--cputset-cpus`. Reserve at least one core for the rest of things. To learn how many you have, `cat /proc/cpuinfo`
 
-
-## Configure Notifications
-1. edit /staticonfig/automatic-ripping-machine/apprise.yaml according to instructions here https://github.com/automatic-ripping-machine/automatic-ripping-machine/wiki/apprise.yaml
-
-## Configure ARM
-1. Get an API Key for http://omdbapi.com/. Provide that here: `OMDB_API_KEY: ""`
-1. Get an API Key for https://www.themoviedb.org/. Provide that here: `TMDB_API_KEY: ""`
-
-
 ## Start up 
 > You will then need to visit http://WEBSERVER_IP:PORT/setup This will create the db file and folders, it will also create an admin account and password. An admin account is required to view rips and settings. A default one has been created for you.
 
 > Username: admin
 
 > Password: password
+
+## Configuring Notifications and APIs
+While there is a way to provide these as files, I found it way easier to just use the in-app settings function.
+
+### Configure Notifications
+1. Click **Arm Settings**
+1. Click **Apprise config**
+1. Configure your apps as needed
+
+### Configure ARM
+1. Click **Arm Settings**
+1. Click **Ripper Settings**
+1. Get an API Key for http://omdbapi.com/. Provide that for: `OMDB_API_KEY`
+1. Get an API Key for https://www.themoviedb.org/. Provide that for: `TMDB_API_KEY`
+1. Put this in the `APPRISE` key: `/home/arm/apprise.yaml`
+
+
