@@ -1,3 +1,21 @@
+#  System
+## Harden SSH
+via https://linuxhandbook.com/ssh-hardening-tips/
+
+1. Create a new SSH Group for approved users: sudo groupadd -g 1022 ssh_allowed
+1. Add your primary SSH User to this group: sudo usermod -a -G ssh_allowed pi
+1. Open SSHD Config: sudo nano /etc/ssh/sshd_config
+    1. Disable empty passwords: PermitEmptyPasswords no
+    1. Change default SSH ports: Port 2345
+    1. Prevent root login: PermitRootLogin no
+    1. Limit active sessions: MaxSessions 4
+    1. Configure idle timeout interval: ClientAliveInterval 300
+    1. Configure how many times it sends the alive message before disconnecting: ClientAliveCountMax 2
+    1. Configure Allowed Groups: AllowGroups ssh_allowed
+    1. Disable X11 Forwarding: X11Forwarding no
+1. After the change, you will need to restart the sshd service using sudo systemctl restart ssh or rebooting.
+
+
 # New Drive
 ## Installation
 1. Physically install the drive
