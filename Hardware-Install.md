@@ -1,4 +1,8 @@
 # New Drive
+## Installation
+1. Physically install the drive
+1. CLI instructions via [perfectmediaserver](https://perfectmediaserver.com/installation/manual-install-ubuntu/#identifying-drives). **However**, when I did this things broke. I had better luck through the Ubuntu GUI - obviously that's not always possible or ideal. Problem for another day.
+
 ## Bad blocks
 
 ### Initial Setup
@@ -8,11 +12,6 @@
 1. `ls -la /dev/disk/by-id`
 1. Dry Run: `./disk-burnin-sh /dev/<disk mount>`
 1. WARNING: Disk erasure: `./disk-burnin-sh -f -o ~Documents/burn-logs /dev/<disk mount>`
-
-
-## Installation
-1. Physically install the drive
-1. CLI instructions via [perfectmediaserver](https://perfectmediaserver.com/installation/manual-install-ubuntu/#identifying-drives). **However**, when I did this things broke. I had better luck through the Ubuntu GUI - obviously that's not always possible or ideal. Problem for another day.
 
 ## Mounting
 1. `ls -la /dev/disk/by-id` to get the disk's proper name
