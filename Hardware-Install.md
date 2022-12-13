@@ -24,6 +24,13 @@ sudo dpkg -i mergerfs_2.32.2.ubuntu-focal_amd64.deb
 apt list mergerfs
 ```
 
+## Prep for MergerFS and SnapRAID
+via PMS:
+> We recommended /mnt/diskN because it makes the fstab entry for MergerFS simpler
+
+1. `mkdir /mnt/parity1` # adjust this command based on your parity setup
+1. `mkdir /mnt/storage` # this will be the main mergerfs mountpoint
+
 # New Drive
 ## Installation
 1. Physically install the drive
@@ -39,23 +46,13 @@ apt list mergerfs
 1. Dry Run: `./disk-burnin-sh /dev/<disk mount>`
 1. WARNING: Disk erasure: `./disk-burnin-sh -f -o ~Documents/burn-logs /dev/<disk mount>`
 
-## Mounting
-1. `ls -la /dev/disk/by-id` to get the disk's proper name
-1. `mkdir /mnt/disk<number>` choose your own name, but it needs to be unique
-1. `mount /dev/disk/by-id/<diskname> /mnt/disk<number>` include the "part1"
+## Mounting via fstab
+1. `ls -lA /dev/disk/by-id` to get the disk's proper name
+1. Edit fstab `nano /etc/fstab`
+1. `mount /dev/disk/by-id/<diskname> /mnt/disk<number>` include the "part1" from the <diskname>
+1. Refresh the mounts `mount -a`
 1. The drive should now be found via `ls /mnt/disk<number>`
-1. Confirm with `df -h`
-
-## Prep for MergerFS and SnapRAID
-via PMS:
-> We recommended /mnt/diskN because it makes the fstab entry for MergerFS simpler
-
-1. `mkdir /mnt/parity1` # adjust this command based on your parity setup
-1. `mkdir /mnt/storage` # this will be the main mergerfs mountpoint
-
-## fstab
-
-
+1. Confirm with `df -h`. The "mergerfs" File System should be mounted to `/mnt/storage` and should have an aggregate storage space!
 
 
 
