@@ -15,6 +15,14 @@ via https://linuxhandbook.com/ssh-hardening-tips/
     1. Disable X11 Forwarding: X11Forwarding no
 1. After the change, you will need to restart the sshd service using sudo systemctl restart ssh or rebooting.
 
+## Install MergerFS
+via https://perfectmediaserver.com/installation/manual-install-ubuntu/#mergerfs
+
+```
+wget https://github.com/trapexit/mergerfs/releases/download/2.32.2/mergerfs_2.32.2.ubuntu-focal_amd64.deb
+sudo dpkg -i mergerfs_2.32.2.ubuntu-focal_amd64.deb
+apt list mergerfs
+```
 
 # New Drive
 ## Installation
