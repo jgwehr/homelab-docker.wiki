@@ -19,7 +19,7 @@ Welcome to the homelab-docker wiki!
 1. [Instructions](https://docs.docker.com/compose/install/#install-compose-on-linux-systems) for Ubuntu 20LTS
 
 ### Prepare File System 
-`mkdir -p ~/{docker,server/{db,cache,config,logs},data/{media/{audiobooks,music,pictures,podcasts,movies,tv},downloads/{complete/{audiobooks,music,podcasts,movies,tv},incomplete/{audiobooks,music,movies,tv},torrents/{audiobooks,music,movies,tv}}}}`
+WIP
 
 
 ## Configuring
@@ -30,7 +30,6 @@ Welcome to the homelab-docker wiki!
 1. set `PUID=` to the UID value from (1) above
 1. set `PGID=` to the GID value from (1) above
 1. set the `TZ=` to the [database name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
-1. set `USERDIR=` to the directory value from (2) above
 
 ### CPU Hardware Acceleration for Jellyfin (also, good user-per-container permissions)
 1. execute `useradd jellyfin`
