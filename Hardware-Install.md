@@ -55,6 +55,21 @@ via PMS:
 1. Confirm with `df -h`. The "mergerfs" File System should be mounted to `/mnt/storage` and should have an aggregate storage space!
 
 
+# Filesystem
+## Create Folders
+    cd /srv
+    mkdir -p {docker/config,cache,logs}
+    cd /opt/docker
+    git clone https://github.com/jgwehr/homelab-docker.git homelab
+    cd /mnt/storage #or otherwise /data
+    mkdir -p db
+    mkdir -p downloads/{audiobooks,music,podcasts,movies,tv}
+    mkdir -p media/{audiobooks,music,pictures,podcasts,movies,tv}
+    mkdir -p staticfiles
+
+## Own Folders
+    sudo chown -R $USER:$USER /mnt/storage/{db,downloads,media,staticfiles}
+    sudo chmod -R a=,a+rX,u+w,g+w /mnt/storage/{db,downloads,media,staticfiles}
 
 
 
