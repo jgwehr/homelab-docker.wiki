@@ -6,7 +6,8 @@
 
 ### Each drive
 1. `ls -la /dev/disk/by-id`
-1. ./disk-burnin-sh -f -o ~Documents/burn-logs /dev/<disk mount>
+1. Dry Run: `./disk-burnin-sh /dev/<disk mount>`
+1. WARNING: Disk erasure: `./disk-burnin-sh -f -o ~Documents/burn-logs /dev/<disk mount>`
 
 
 ## Installation
