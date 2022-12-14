@@ -90,7 +90,8 @@ At this time, it's not possible for the bouncer (configured into the Caddy conta
 5. Enroll: `docker exec crowdsec cscli console enroll unique-registeration-key`
 6. Return the website, and Accept the registration of this instance
 
-
+### Homepage configuration
+see: https://github.com/jgwehr/homelab-docker/wiki/Homepage-(dashboard)
 
 # Quality of Life
 
