@@ -18,11 +18,29 @@ Welcome to the homelab-docker wiki!
 ### Install Docker Compose
 1. [Instructions](https://docs.docker.com/compose/install/#install-compose-on-linux-systems) for Ubuntu 20LTS
 
-### Prepare File System 
-WIP
+### Prepare File System
+
+You can, of course, use your own structure. The below instructions use this repo's opinion.
+
+#### Create Folders
+    cd /srv
+    mkdir -p {docker/config,cache,logs}
+
+    cd /opt/docker
+    git clone https://github.com/jgwehr/homelab-docker.git homelab
+
+    cd /mnt/storage #or otherwise /data
+    mkdir -p db
+    mkdir -p downloads/{audiobooks,music,podcasts,movies,tv}
+    mkdir -p media/{audiobooks,music,pictures,podcasts,movies,tv}
+    mkdir -p staticfiles
+
+#### Own Folders
+    sudo chown -R $USER:$USER /mnt/storage/{db,downloads,media,staticfiles}
+    sudo chmod -R a=,a+rX,u+w,g+w /mnt/storage/{db,downloads,media,staticfiles}
 
 
-## Configuring
+## Configuring Docker Compose
 ### User and Group IDs for .env
 1. execute `id` to learn the UID (user ID) and GID (group ID)
 1. execute `cd ~ ; pwd` to learn the User Directory
