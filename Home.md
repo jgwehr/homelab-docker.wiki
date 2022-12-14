@@ -36,8 +36,8 @@ You can, of course, use your own structure. The below instructions use this repo
     mkdir -p staticfiles
 
 #### Own Folders
-    sudo chown -R $USER:$USER /mnt/storage/{db,downloads,media,staticfiles}
-    sudo chmod -R a=,a+rX,u+w,g+w /mnt/storage/{db,downloads,media,staticfiles}
+    sudo chown -R $USER:$USER /mnt/storage
+    sudo chmod -R a=,a+rX,u+w,g+w /mnt/storage
 
 
 ## Configuring Docker Compose
@@ -89,6 +89,12 @@ At this time, it's not possible for the bouncer (configured into the Caddy conta
 4. Restart the container
 5. Enroll: `docker exec crowdsec cscli console enroll unique-registeration-key`
 6. Return the website, and Accept the registration of this instance
+
+### Tandoor
+
+### Scrutiny
+
+### Wireguard
 
 ### Homepage configuration
 see: https://github.com/jgwehr/homelab-docker/wiki/Homepage-(dashboard)
