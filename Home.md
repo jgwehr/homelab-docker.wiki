@@ -63,7 +63,8 @@ You can, of course, use your own structure. The below instructions use this repo
 #### What version of ffmpeg is my container running?
 `docker exec jellyfin apt list | grep ffmpeg`
 
-
+### *Arr Configuration
+see https://github.com/jgwehr/homelab-docker/wiki/*Arr-Configuration
 
 ### Readable system logs
 Crowdsec needs read access to protect the system from ... system-level things. Such as SSH attacks. The related logs are not world readable. And, as of yet, I don't have a good grasp on groups/users to do this more elegantly. Thus:
