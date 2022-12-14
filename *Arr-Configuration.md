@@ -1,7 +1,7 @@
 # qBittorrent
 https://trash-guides.info/Downloaders/qBittorrent/Basic-Setup/
 ## Downloads
-1. Set Options > Advanced > Network Interface to "proton0" ?
+1. Set Options > Advanced > Network Interface to "wg0"
 1. Delete the .torrent file after it has been added to qBittorrent.\
 1. Enable Pre-allocated space
 1. Set "Default Torrent Management Mode" = Automatic
