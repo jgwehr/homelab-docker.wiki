@@ -99,6 +99,7 @@ At this time, it's not possible for the bouncer (configured into the Caddy conta
    1. Customize this file per Scrutiny's instructions: https://github.com/AnalogJ/scrutiny
 
 ### Wireguard
+1. copy your wireguard `wg0` to your docker config directory: `cp /configtemplates/scrutiny/scrutiny.yaml /srv/docker/scrutiny`
 
 ### Homepage configuration
 see: https://github.com/jgwehr/homelab-docker/wiki/Homepage-(dashboard)
