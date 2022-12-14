@@ -73,11 +73,6 @@ Crowdsec needs read access to protect the system from ... system-level things. S
 2. `ls -l auth.log` should show something like -rw-r----- syslog adm
 3. `chmod o+r auth.log` will grant (r)ead access to "others"
 
-
-### SSL Certs
-1. After Caddyfile has ran successfully, a root.crt is created
-1. [NEEDS REVIEW] This needs to be copied from  `<CONFIGDIR>/caddy/pki/authorities/local/` into `<CADDYDIR>` (or as described by the Caddyfile)
-
 ### Registering the Caddy Bouncer for Crowdsec
 At this time, it's not possible for the bouncer (configured into the Caddy container) to negotiate the Crowdsec Local API token. Thus, we must have everything up and running, register it, reconfigure the Caddyfile, and then restart.
 1. Confirm the status of your Bouncers: `docker exec crowdsec cscli bouncers list`. Should be empty if first install
@@ -97,7 +92,7 @@ At this time, it's not possible for the bouncer (configured into the Caddy conta
 
 
 
-## Quality of Life
+# Quality of Life
 
 ```# /etc/bash_aliases
 # Aliases in this file are available to all users
