@@ -93,6 +93,10 @@ At this time, it's not possible for the bouncer (configured into the Caddy conta
 ### Tandoor
 
 ### Scrutiny
+1. modify the docker-compose.yaml file. Provide the correct `devices:` for the Scrutiny container
+   1. help: `df -h` or `ls -lA /dev/disk/by-id`
+1. copy /configtemplates/scrutiny/scrutiny.yaml to your docker config directory: `cp /configtemplates/scrutiny/scrutiny.yaml /srv/docker/scrutiny`
+   1. Customize this file per Scrutiny's instructions: https://github.com/AnalogJ/scrutiny
 
 ### Wireguard
 
