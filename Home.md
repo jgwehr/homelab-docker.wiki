@@ -104,6 +104,9 @@ At this time, it's not possible for the bouncer (configured into the Caddy conta
 ### Homepage configuration
 see: https://github.com/jgwehr/homelab-docker/wiki/Homepage-(dashboard)
 
+### Uptime Kuma
+tip, reset  2FA with `docker exec -it <container name> npm run remove-2fa`
+
 # Quality of Life
 
 ```# /etc/bash_aliases
