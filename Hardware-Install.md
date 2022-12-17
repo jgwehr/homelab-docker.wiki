@@ -31,6 +31,18 @@ via PMS:
 1. `mkdir /mnt/parity1` # adjust this command based on your parity setup
 1. `mkdir /mnt/storage` # this will be the main mergerfs mountpoint
 
+## Install SnapRaid
+via https://perfectmediaserver.com/installation/manual-install-ubuntu/#compile-and-install
+_these steps assume a valid, working docker installation_
+    apt update && apt install git -y
+    mkdir ~/tmp && cd ~/tmp
+    git clone https://github.com/IronicBadger/docker-snapraid
+    cd docker-snapraid
+    chmod +x build.sh
+    ./build.sh
+    sudo dpkg -i build/snapraid-from-source.deb
+
+
 # New Drive
 ## Installation
 1. Physically install the drive
