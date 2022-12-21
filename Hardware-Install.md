@@ -2,8 +2,10 @@
 ## Harden SSH
 via https://linuxhandbook.com/ssh-hardening-tips/
 
-1. Create a new SSH Group for approved users: sudo groupadd -g 1022 ssh_allowed
-1. Add your primary SSH User to this group: sudo usermod -a -G ssh_allowed pi
+1. _Create a new SSH Group for approved users: sudo groupadd -g 1022 ssh_allowed_
+1. _Add your primary SSH User to this group: sudo usermod -a -G ssh_allowed pi_
+1. On your client, generate a private and public key: `ssh-keygen -t ed25519`. Use the default name. Provide a passphrase
+1. Copy the contents of your **public** key. SSH into the server. Paste your Public Key into `~/.ssh/authorized_keys`
 1. Open SSHD Config: sudo nano /etc/ssh/sshd_config
     1. Disable empty passwords: PermitEmptyPasswords no
     1. Change default SSH ports: Port 2345
@@ -13,6 +15,7 @@ via https://linuxhandbook.com/ssh-hardening-tips/
     1. Configure how many times it sends the alive message before disconnecting: ClientAliveCountMax 2
     1. Configure Allowed Groups: AllowGroups ssh_allowed
     1. Disable X11 Forwarding: X11Forwarding no
+1. Use the correct permissions: `chmod 600 ~/.ssh/authorized_keys`
 1. After the change, you will need to restart the sshd service using sudo systemctl restart ssh or rebooting.
 
 ## Install MergerFS
@@ -32,7 +35,7 @@ via PMS:
 1. `mkdir /mnt/storage` # this will be the main mergerfs mountpoint
 
 ## Install SnapRaid
-via https://perfectmediaserver.com/installation/manual-install-ubuntu/#compile-and-install
+per https://perfectmediaserver.com/installation/manual-install-ubuntu/#compile-and-install
 _these steps assume a valid, working docker installation_
     apt update && apt install git -y
     mkdir ~/tmp && cd ~/tmp
@@ -41,6 +44,11 @@ _these steps assume a valid, working docker installation_
     chmod +x build.sh
     ./build.sh
     sudo dpkg -i build/snapraid-from-source.deb
+
+### Schedule SnapRaid
+per https://perfectmediaserver.com/installation/manual-install-ubuntu/#automating-parity-calculation
+* git clone https://github.com/Chronial/snapraid-runner.git /opt/snapraid-runner
+
 
 
 # New Drive
