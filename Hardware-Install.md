@@ -6,7 +6,7 @@ via https://linuxhandbook.com/ssh-hardening-tips/
 1. _Add your primary SSH User to this group: sudo usermod -a -G ssh_allowed pi_
 1. On your client, generate a private and public key: `ssh-keygen -t ed25519`. Use the default name. Provide a passphrase
 1. Copy the contents of your **public** key. SSH into the server. Paste your Public Key into `~/.ssh/authorized_keys`
-1. Open SSHD Config: sudo nano /etc/ssh/sshd_config
+1. Open SSHD Config: `sudo nano /etc/ssh/sshd_config`
     1. Disable empty passwords: PermitEmptyPasswords no
     1. Change default SSH ports: Port 2345
     1. Prevent root login: PermitRootLogin no
@@ -16,7 +16,7 @@ via https://linuxhandbook.com/ssh-hardening-tips/
     1. Configure Allowed Groups: AllowGroups ssh_allowed
     1. Disable X11 Forwarding: X11Forwarding no
 1. Use the correct permissions: `chmod 600 ~/.ssh/authorized_keys`
-1. After the change, you will need to restart the sshd service using sudo systemctl restart ssh or rebooting.
+1. After the change, you will need to restart the sshd service using `sudo systemctl restart ssh` or rebooting.
 
 ## Install MergerFS
 via https://perfectmediaserver.com/installation/manual-install-ubuntu/#mergerfs
