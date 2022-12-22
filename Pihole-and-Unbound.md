@@ -5,3 +5,4 @@ _Ubuntu has systemd-resolved listening on port 53 by default. In case you want t
 1. Edit **/etc/systemd/resolved.conf**
 1. Uncomment `DNS=` and provide your server ip (or Pihole IP)
 1. `DNSStubListener=no`
+1. Save the file; restart the server
