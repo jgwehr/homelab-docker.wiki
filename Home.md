@@ -107,6 +107,17 @@ see: https://github.com/jgwehr/homelab-docker/wiki/Homepage-(dashboard)
 ### Uptime Kuma
 tip, reset  2FA with `docker exec -it <container name> npm run remove-2fa`
 
+### Rallly
+Currently, this app requires an SMTP server for creating accounts. Tools such as MailJet provide hobbyist accounts for free. I set it up successfully using:
+* SMTP_USER = API Token
+* SMTP_PASSWORD = Secret Key
+* SMTP_PORT = 465
+* SMTP_SECURE = true
+
+Use any password/key generation for RALLLY_SECRETKEY
+
+The PostGres database is tricky with MergerFS. I start the container using a specific harddrive location instead of the MergerFS storage. This creates the directory with correct permissions. Afterwards, the volume can be changed.
+
 # Quality of Life
 
 ```# /etc/bash_aliases
