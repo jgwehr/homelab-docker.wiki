@@ -91,6 +91,12 @@ At this time, it's not possible for the bouncer (configured into the Caddy conta
 6. Return the website, and Accept the registration of this instance
 
 ### Tandoor
+Backing Up Tandoor: `sudo docker exec -t tandoor_db pg_dumpall -U djangouser > tandoor_pgdump.sql`
+
+Restoring Tandoor:
+1. Start a fresh Postgres container. This may mean deleting the volumes or dropping all tables; etc. It's important the Tandoor container is NOT started yet
+2. Remove the `PASSWORD x` command from your exported tandoor_pgdump.sql. Store this file on the local server.
+3. `cat tandoor_pgdump.sql | sudo docker exec -i tandoor_db psql postgres -U tandoor_user`
 
 ### Scrutiny
 1. modify the docker-compose.yaml file. Provide the correct `devices:` for the Scrutiny container
