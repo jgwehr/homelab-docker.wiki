@@ -98,6 +98,9 @@ Restoring Tandoor:
 2. Remove the `PASSWORD x` command from your exported tandoor_pgdump.sql. Store this file on the local server.
 3. `cat tandoor_pgdump.sql | sudo docker exec -i tandoor_db psql postgres -U tandoor_user`
 
+### Paperless
+1. After the containers are running, create your super user: `docker exec -it paperless bash` and then `python3 manage.py createsuperuser`
+
 ### Scrutiny
 1. modify the docker-compose.yaml file. Provide the correct `devices:` for the Scrutiny container
    1. help: `df -h` or `ls -lA /dev/disk/by-id`
