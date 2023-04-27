@@ -49,14 +49,16 @@ _these steps assume a valid, working docker installation_
 per https://perfectmediaserver.com/installation/manual-install-ubuntu/#automating-parity-calculation
 * git clone https://github.com/Chronial/snapraid-runner.git /opt/snapraid-runner
 
-Schedule I use:
+Schedule I use. Because the snapraid commands need sudo, you also need to use sudo's crontab. [Described here](https://askubuntu.com/questions/173924/how-to-run-a-cron-job-using-the-sudo-command). Thus, it's important to use `sudo crontab-e`
 
 ```shell
-crontab -e
-
-00 01 * * * python3 /opt/snapraid-runner/snapraid-runner.py -c /opt/snapraid-runner/snapraid-runner.conf && curl -X POST -fsS --retry 3 https://hc-ping.com/123-1103-xyz-abc-123 > /home/log/snapraid-parity-scheduled.log 2>&1
+00 01 * * * python3 /opt/snapraid-runner/snapraid-runner.py -c /opt/snapraid-runner/snapraid-runner.conf && curl -X POST -fsS --retry 3 https://hc-ping.com/123-1103-xyz-abc-123 > /tmp/snapraid-parity-scheduled.log 2>&1
 ```
 
+I had a lot of trouble with CRON. Mostly noob issues. These commands are helpful
+`service cron status`
+`service cron restart`
+`tail -f /var/log/syslog | grep CRON`
 
 
 # New Drive
