@@ -49,6 +49,14 @@ _these steps assume a valid, working docker installation_
 per https://perfectmediaserver.com/installation/manual-install-ubuntu/#automating-parity-calculation
 * git clone https://github.com/Chronial/snapraid-runner.git /opt/snapraid-runner
 
+Schedule I use:
+
+```shell
+crontab -e
+
+00 01 * * * python3 /opt/snapraid-runner/snapraid-runner.py -c /opt/snapraid-runner/snapraid-runner.conf && curl -X POST -fsS --retry 3 https://hc-ping.com/123-1103-xyz-abc-123 > /home/log/snapraid-parity-scheduled.log 2>&1
+```
+
 
 
 # New Drive
