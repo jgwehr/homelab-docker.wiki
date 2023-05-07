@@ -101,6 +101,7 @@ Restoring Tandoor:
 ### Paperless
 1. After the containers are running, create your super user: `docker exec -it paperless bash` and then `python3 manage.py createsuperuser`
 1. Paperless' training models need a decent amount of RAM; I had issues at .5 and none with 2GB or more
+1. The backup mechanism is pretty straightforward, and preferred over a simple "copy and paste" of the files. Paperless keeps two versions of each file.
 
 ### Scrutiny
 1. modify the docker-compose.yaml file. Provide the correct `devices:` for the Scrutiny container
