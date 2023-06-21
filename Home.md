@@ -1,5 +1,6 @@
 Welcome to the homelab-docker wiki!
 
+https://www.homeautomationguy.io/blog/home-assistant-tips/using-visual-studio-to-edit-your-home-assistant-configuration-yaml-file-over-ssh
 
 ## Install Steps
 ### Lay the foundation with Git
