@@ -147,3 +147,10 @@ alias dprune='docker image prune'
 
 # Remove unused images, unused networks *and data* (use with care)
 alias dprunesys='docker system prune --all'```
+
+Stop all Containers
+`docker stop $(docker ps -a -q)`
+`service docker restart`
+
+Check what is using a port
+`sudo ss -tulpn | grep :80`
