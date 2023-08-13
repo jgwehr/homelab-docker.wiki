@@ -74,7 +74,8 @@ Crowdsec needs read access to protect the system from ... system-level things. S
 2. `ls -l auth.log` should show something like -rw-r----- syslog adm
 3. `chmod o+r auth.log` will grant (r)ead access to "others"
 
-### Registering the Caddy Bouncer for Crowdsec
+### Crowdsec
+#### Registering the Caddy Bouncer for Crowdsec
 At this time, it's not possible for the bouncer (configured into the Caddy container) to negotiate the Crowdsec Local API token. Thus, we must have everything up and running, register it, reconfigure the Caddyfile, and then restart.
 1. Confirm the status of your Bouncers: `docker exec crowdsec cscli bouncers list`. Should be empty if first install
 2. Per https://github.com/hslatman/caddy-crowdsec-bouncer, run `docker exec crowdsec cscli bouncers add caddy-bouncer`
@@ -83,13 +84,16 @@ At this time, it's not possible for the bouncer (configured into the Caddy conta
 5. `docker-compose down`
 6. `docker-compose up -d`
 
-### (Optional) Signing up for CrowdSec Console
+#### (Optional) Signing up for CrowdSec Console
 1. Create an account https://app.crowdsec.net
 2. Generate a `unique-registeration-key` on the website.
 3. Request the CrowdSec container to register online credentials: `docker exec crowdsec cscli capi register`
 4. Restart the container
 5. Enroll: `docker exec crowdsec cscli console enroll unique-registeration-key`
 6. Return the website, and Accept the registration of this instance
+
+#### HTTP errors to fetch version
+start with `sudo service docker restart`
 
 ### Tandoor
 Backing Up Tandoor: `sudo docker exec -t tandoor_db pg_dumpall -U djangouser > tandoor_pgdump.sql`
