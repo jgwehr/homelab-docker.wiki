@@ -155,3 +155,6 @@ Stop all Containers
 
 Check what is using a port
 `sudo ss -tulpn | grep :80`
+
+Stop a Container by port
+`docker stop $(docker ps | grep ":PORT_NUMBER" | awk '{print $1}')`
