@@ -31,3 +31,5 @@ Install cURL. Confusingly, this requires a few steps:
 * `curl  -H "X-Api-Key: <YOUR_KEY>" -I localhost:8080/v1/decisions` Note: you're inside the container so :8080 is the correct port.
 This curl will return 200 on success or 403 on failure.
 
+## Unable to resolve http addresses? Surprise surprise
+
