@@ -93,6 +93,8 @@ At this time, it's not possible for the bouncer (configured into the Caddy conta
 6. Return the website, and Accept the registration of this instance
 
 #### HTTP errors to fetch version
+For somereason the hosts file of Crowdsec LOVES to get corrupted this results in issues such as "Unable to retrieve latest crowdsec version" and "Post \"https://api.crowdsec.net/v3/watchers\": dial tcp: lookup api.crowdsec.net on 127.0.0.11:53: read udp 127.0.0.1:36736->127.0.0.11:53: i/o timeout"
+
 start with `sudo service docker restart`
 
 ### Tandoor
