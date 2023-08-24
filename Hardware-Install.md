@@ -76,6 +76,7 @@ I had a lot of trouble with CRON. Mostly noob issues. These commands are helpful
 ### Each drive
 1. `ls -la /dev/disk/by-id`
 1. Dry Run: `./disk-burnin-sh /dev/<diskname>`
+1. Do one last sanity check: `ls -lA /dev/<diskname>`
 1. WARNING: Disk erasure: `./disk-burnin-sh -f -o ~/Documents/burn-logs /dev/<diskname>`
 
 
