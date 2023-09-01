@@ -134,3 +134,11 @@ fstab example:
 ## Update SnapRAID
 1. Edit snapraid.conf: `nano /opt/snapraid/snapraid.conf
 1. Add the new drive: `data d2 /mnt/disk2`
+
+## Create File System
+tbd, follow other structure as needed (eg. add the same directories if you want MergerFS to split where files go)
+
+## Update Scrutiny & Homepage
+1. Add a new `SYS_DISK` variable to .env. Provide the correct disk
+1. Update the Scrutiny container's `devices:` _note to self, can I list out envs here??_
+1. Update the Homepage container's `volumes:`
