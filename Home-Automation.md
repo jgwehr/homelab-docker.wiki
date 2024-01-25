@@ -22,6 +22,9 @@ https://www.homeautomationguy.io/blog/docker-tips/configuring-the-mosquitto-mqtt
 ## Shelly, MQTT
 https://sequr.be/blog/2020/10/getting-started-with-mqtt-and-home-assistant-and-shelly/#2-configuring-shelly-to-communicate-over-mqtt
 
+## HACS
+https://hacs.xyz/docs/setup/download/: `docker exec -it homeassistant bash`
+
 
 ## Zigbee Devices
 https://phoscon.de/en/conbee2
