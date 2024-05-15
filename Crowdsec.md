@@ -27,9 +27,13 @@ In my experience, Crowdsec offers no shortage of opportunities to explore how th
 
 ## Verifying a Local API Token works
 Install cURL. Confusingly, this requires a few steps:
-* `docker  exec crowdsec apk add curl` to install curl
+* `docker exec crowdsec apk add curl` to install curl
 * `curl  -H "X-Api-Key: <YOUR_KEY>" -I localhost:8080/v1/decisions` Note: you're inside the container so :8080 is the correct port.
 This curl will return 200 on success or 403 on failure.
 
 ## Unable to resolve http addresses? Surprise surprise
+For some reason the hosts file of Crowdsec LOVES to get corrupted this results in issues such as
+> Unable to retrieve latest crowdsec version
+> Post "[https://api.crowdsec.net/v3/watchers\](https://api.crowdsec.net/v3/watchers%5C)": dial tcp: lookup api.crowdsec.net on 127.0.0.11:53: read udp 127.0.0.1:36736->127.0.0.11:53: i/o timeout
 
+start with `service docker restart`
