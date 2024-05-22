@@ -64,6 +64,9 @@ You can, of course, use your own structure. The below instructions use this repo
 #### What version of ffmpeg is my container running?
 `docker exec jellyfin apt list | grep ffmpeg`
 
+#### How is my (Intel) CPU being used during Transcoding?
+`intel_gpu_top`
+
 ### *Arr Configuration
 see https://github.com/jgwehr/homelab-docker/wiki/*Arr-Configuration
 
