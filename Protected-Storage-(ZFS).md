@@ -12,6 +12,14 @@
 # Software
 ## ZFS
 
+### Research
+- https://arstechnica.com/information-technology/2014/02/ars-walkthrough-using-the-zfs-next-gen-filesystem-on-linux/
+- https://jrs-s.net/2018/08/17/zfs-tuning-cheat-sheet/
+- https://virtualize.link/Other/zfs/
+- https://discourse.practicalzfs.com/
+
+
+
 
 # Decisions
 https://github.com/jgwehr/homelab-docker/issues/104
@@ -29,7 +37,7 @@ TL;DR to the TL;DR – unless you are really freaking sure you know what you’r
 
 https://www.youtube.com/watch?v=kriWtQAfDIQ
 
-#### No SLOG
+#### No SLOG  (discrete `LOG` vdev device)
 Database storage is **not** the primary use for this storage.
 
 Pro:
