@@ -2,9 +2,9 @@
 ## Installation
 
 ## Overview
+* Two Seagate IronWolf 8TB NAS (ST8000VNZ04/N004) 
 
-#### Research
-##### Expansion Cards
+### Research: Expansion Cards
 - https://www.ebay.com/str/theartofserver
 - https://www.youtube.com/watch?v=hTbKzQZk21w&list=PL28eVGz5vFQ8lmttOxL17QwJ3KJp05wi6
 - https://www.reddit.com/r/DataHoarder/comments/v08ev1/sata_vs_sas_pros_and_cons_or_advice/
