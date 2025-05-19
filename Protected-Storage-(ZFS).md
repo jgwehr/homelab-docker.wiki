@@ -84,4 +84,7 @@ My resources showed that L2ARC would be more performant than bcache.
 #### ZFS instead of BTRFS
 Various recommendations, from both Perfect Media Server ([src](https://perfectmediaserver.com/02-tech-stack/zfs/)) and its Discord unanimously recommend ZFS as the only trusted option for critical data. 
 
-- https://wiki.selfhosted.show/tools/snapraid-btrfs/
+* https://wiki.selfhosted.show/tools/snapraid-btrfs/
+* https://www.maketecheasier.com/the-beginners-guide-to-btrfs/
+* https://wiki.archlinux.org/title/Btrfs
+* 
