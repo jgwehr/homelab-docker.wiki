@@ -19,6 +19,8 @@ https://github.com/jgwehr/homelab-docker/issues/104
 #### ZFS Mirror vDev
 ZFS offers a variety of "RAID" options. Jim Salter is a prolific ZFS advocate; he recommends **Mirror vdevs** ([src](https://jrs-s.net/2015/02/06/zfs-you-should-use-mirror-vdevs-not-raidz/)). This recommendation has not been updated (as of 2025-05-19) for RAIDZ Expansion introduced in [zfs-2.3.0 ](https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0) - which may change _some_ of the decision factors. 
 
+https://www.youtube.com/watch?v=kriWtQAfDIQ
+
 > don’t be greedy. 50% storage efficiency is plenty.
 for a given number of disks, a pool of mirrors will significantly outperform a RAIDZ stripe.
 a degraded pool of mirrors will severely outperform a degraded RAIDZ stripe.
