@@ -18,7 +18,7 @@
 - https://virtualize.link/Other/zfs/
 - https://discourse.practicalzfs.com/
 
-
+## Sanoid
 
 
 # Decisions
@@ -77,3 +77,10 @@ My resources showed that L2ARC would be more performant than bcache.
 
 - https://forum.level1techs.com/t/a-bcached-zfs-pool-weekend-project-what-how-and-benches/173141/2
 - https://community.bigbeartechworld.com/t/setting-up-ssd-caching-with-bcache-in-linux-a-complete-guide/2645
+- https://www.reddit.com/r/btrfs/comments/ycnocw/recommended_solution_for_caching
+- https://wiki.archlinux.org/title/Bcache#Situation:_4_hard_drives_and_1_read_cache_SSD
+
+#### ZFS instead of BTRFS
+Various recommendations, from both Perfect Media Server ([src](https://perfectmediaserver.com/02-tech-stack/zfs/)) and its Discord unanimously recommend ZFS as the only trusted option for critical data. 
+
+- https://wiki.selfhosted.show/tools/snapraid-btrfs/
