@@ -2,7 +2,8 @@
 ## Installation
 
 ## Overview
-* Two Seagate IronWolf 8TB NAS (ST8000VNZ04/N004) 
+* Two Seagate IronWolf 8TB NAS (ST8000VNZ04/N004)
+* 96GB RAM provides more than enough for the recommended 1GB per 1TB (=8GB)
 
 ### Research: Expansion Cards
 - https://www.ebay.com/str/theartofserver
