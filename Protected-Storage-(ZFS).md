@@ -9,6 +9,7 @@
 - https://www.ebay.com/str/theartofserver
 - https://www.youtube.com/watch?v=hTbKzQZk21w&list=PL28eVGz5vFQ8lmttOxL17QwJ3KJp05wi6
 - https://www.reddit.com/r/DataHoarder/comments/v08ev1/sata_vs_sas_pros_and_cons_or_advice/
+* [Power consumption testing Broadcom LSI HBA SAS controllers Part 1 | All internal 8i SAS lane HBA ](https://www.youtube.com/watch?v=tQOI2pUUVDE)
 
 # Software
 ## ZFS
