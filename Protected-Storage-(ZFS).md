@@ -19,7 +19,9 @@
 - https://jrs-s.net/2018/08/17/zfs-tuning-cheat-sheet/
 - https://virtualize.link/Other/zfs/
 - https://discourse.practicalzfs.com/
+
 * [ZFS Memory Usage on Proxmox](https://pve.proxmox.com/wiki/ZFS_on_Linux#sysadmin_zfs_limit_memory_usage)
+* [ZFS Guide for starters and advanced users. Concepts, pool config, tuning, troubleshooting](https://forum.level1techs.com/t/zfs-guide-for-starters-and-advanced-users-concepts-pool-config-tuning-troubleshooting/196035)
 
 ## Sanoid
 
