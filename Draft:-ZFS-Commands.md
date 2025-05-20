@@ -6,8 +6,10 @@
     1. `-m <location>` allows a custom mounting location. The default is "/<poolName>"
     1. Replace "new-pool" with an appropriate pool name.
     1. Replace "by-uuid" with the appropriate drives.
-1. Set compression algorithm `zfs set compression=lz4 new-pool/projects`
 1. Check ZFS Pool status `zpool status`
+1. Disable atime `zfs set atime=off new-pool`
+1. Check atime `zfs get all new-pool | grep time`
+1. Set compression algorithm `zfs set compression=lz4 new-pool`
 
 #### Notes
 ##### Expansion and naming the Mount Point
@@ -16,7 +18,7 @@ Additional drives can be added in pairs via `zpool add new-pool mirror /dev/disk
 # File Systems
 ## ZFS
 1. Creating a Filesystem in the pool: `zfs create new-pool/projects`
-1. Set compression algorithm `zfs set compression=lz4 new-pool/projects`. This can be skipped if done at the pool level.
+1. Set compression algorithm `zfs set compression=lz4 new-pool/projects`
 
 > When you create [a pool], you also get one base-level filesystem that all the other filesystems you create will inherit properties (such as compression algorithm to use, etc.) from.
 > Usually you group logically similar data into the same filesystem, since that way you can treat all that data the same w.r.t. compression, snapshotting, etc. You can share filesystems to other computers over the network through NFS.
