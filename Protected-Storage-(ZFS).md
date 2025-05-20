@@ -6,20 +6,19 @@
 * 96GB RAM provides more than enough for the recommended 1GB per 1TB (=8GB)
 
 ### Research: Expansion Cards
-- https://www.ebay.com/str/theartofserver
-- https://www.youtube.com/watch?v=hTbKzQZk21w&list=PL28eVGz5vFQ8lmttOxL17QwJ3KJp05wi6
-- https://www.reddit.com/r/DataHoarder/comments/v08ev1/sata_vs_sas_pros_and_cons_or_advice/
+* https://www.ebay.com/str/theartofserver
+* https://www.youtube.com/watch?v=hTbKzQZk21w&list=PL28eVGz5vFQ8lmttOxL17QwJ3KJp05wi6
+* https://www.reddit.com/r/DataHoarder/comments/v08ev1/sata_vs_sas_pros_and_cons_or_advice/
 * [Power consumption testing Broadcom LSI HBA SAS controllers Part 1 | All internal 8i SAS lane HBA ](https://www.youtube.com/watch?v=tQOI2pUUVDE)
 
 # Software
 ## ZFS
 
 ### Research
-- https://arstechnica.com/information-technology/2014/02/ars-walkthrough-using-the-zfs-next-gen-filesystem-on-linux/
-- https://jrs-s.net/2018/08/17/zfs-tuning-cheat-sheet/
-- https://virtualize.link/Other/zfs/
-- https://discourse.practicalzfs.com/
-
+* https://arstechnica.com/information-technology/2014/02/ars-walkthrough-using-the-zfs-next-gen-filesystem-on-linux/
+* https://jrs-s.net/2018/08/17/zfs-tuning-cheat-sheet/
+* https://virtualize.link/Other/zfs/
+* https://discourse.practicalzfs.com/
 * [ZFS Memory Usage on Proxmox](https://pve.proxmox.com/wiki/ZFS_on_Linux#sysadmin_zfs_limit_memory_usage)
 * [ZFS Guide for starters and advanced users. Concepts, pool config, tuning, troubleshooting](https://forum.level1techs.com/t/zfs-guide-for-starters-and-advanced-users-concepts-pool-config-tuning-troubleshooting/196035)
 
@@ -91,4 +90,3 @@ Various recommendations, from both Perfect Media Server ([src](https://perfectme
 * https://wiki.selfhosted.show/tools/snapraid-btrfs/
 * https://www.maketecheasier.com/the-beginners-guide-to-btrfs/
 * https://wiki.archlinux.org/title/Btrfs
-* 
