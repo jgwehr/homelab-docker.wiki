@@ -49,7 +49,7 @@ https://github.com/jgwehr/homelab-docker/wiki/Draft%253A-ZFS-Commands
 
 # Decisions
 https://github.com/jgwehr/homelab-docker/issues/104
-
+### ZFS
 #### ZFS Mirror vDev
 ZFS offers a variety of "RAID" options. Jim Salter is a prolific ZFS advocate; he recommends **Mirror vdevs** ([src](https://jrs-s.net/2015/02/06/zfs-you-should-use-mirror-vdevs-not-raidz/)). This recommendation has not been updated (as of 2025-05-19) for RAIDZ Expansion introduced in [zfs-2.3.0 ](https://github.com/openzfs/zfs/releases/tag/zfs-2.3.0) - which may change _some_ of the decision factors. 
 
@@ -83,6 +83,9 @@ SLOG is you deciding that your sync writes are so important they can't be lost. 
 > If you’re only reading and writing in fairly large chunks – for example, a collection of 5-8MB JPEG images from a camera, or 100GB movie files, either of which will not be read or written random access – you’ll want to set recordsize=1M
 https://jrs-s.net/2018/08/17/zfs-tuning-cheat-sheet/
 
+#### Disable atime
+File access time is irrelevant for my use case.
+
 #### ZFS `ashift`
 
 > We strongly recommend even disks that really do use 512 byte sectors should be set ashift=12 or even ashift=13 for future-proofing.
@@ -110,6 +113,7 @@ https://forum.level1techs.com/t/zfs-guide-for-starters-and-advanced-users-concep
 - https://www.truenas.com/docs/references/l2arc/
 - https://blog.programster.org/zfs-add-l2arc
 
+### Other
 #### No bcache
 My resources showed that L2ARC would be more performant than bcache.
 
@@ -124,6 +128,3 @@ Various recommendations, from both Perfect Media Server ([src](https://perfectme
 * https://wiki.selfhosted.show/tools/snapraid-btrfs/
 * https://www.maketecheasier.com/the-beginners-guide-to-btrfs/
 * https://wiki.archlinux.org/title/Btrfs
-
-#### Disable atime
-File access time is irrelevant for my use case.
