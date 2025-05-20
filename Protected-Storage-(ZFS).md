@@ -5,6 +5,26 @@
 * Two Seagate IronWolf 8TB NAS (ST8000VNZ04/N004)
 * 96GB RAM provides more than enough for the recommended 1GB per 1TB (=8GB)
 
+### Directory Structure
+```shell
+NAME               ZFS TYPE        LOCATION
+my-pool            pool            /mnt/my-pool
+    mirror-0       vdev
+        sdc        physical
+        sdd        physical
+    mirror-1       vdev
+        sde        physical
+        sdf        physical
+```
+
+MergerFS is then extended with "/mnt/my-pool":
+* from: `/mnt/disk* /mnt/storage ...`
+* to: `/mnt/disk*:/mnt/my-pool /mnt/storage ...`
+
+source: https://perfectmediaserver.com/05-advanced/combine-zfs-and-others/#__tabbed_1_1
+
+
+
 ### Research: Expansion Cards
 * https://www.ebay.com/str/theartofserver
 * https://www.youtube.com/watch?v=hTbKzQZk21w&list=PL28eVGz5vFQ8lmttOxL17QwJ3KJp05wi6
@@ -13,6 +33,8 @@
 
 # Software
 ## ZFS
+
+https://github.com/jgwehr/homelab-docker/wiki/Draft%253A-ZFS-Commands
 
 ### Research
 * https://arstechnica.com/information-technology/2014/02/ars-walkthrough-using-the-zfs-next-gen-filesystem-on-linux/
@@ -39,6 +61,9 @@ a pool of mirrors is easier to manage, maintain, live with, and upgrade than a R
 BACK. UP. YOUR POOL. REGULARLY. TAKE THIS SERIOUSLY.
 TL;DR to the TL;DR – unless you are really freaking sure you know what you’re doing… use mirrors. (And if you are really, really sure what you’re doing, you’ll probably change your mind after a few years and wish you’d done it this way to begin with.)
 
+> Mirrors are probably the easiest, fastest and most flexible to work with in ZFS. You can add and remove mirrors to the pool and expansion is really easy by just plugging in two new drives. With only 50% storage efficiency, it’s always a hard sell. But the alternatives aren’t without compromises either. No one can escape the magic triangle
+https://forum.level1techs.com/t/zfs-guide-for-starters-and-advanced-users-concepts-pool-config-tuning-troubleshooting/196035
+
 https://www.youtube.com/watch?v=kriWtQAfDIQ
 
 #### No SLOG  (discrete `LOG` vdev device)
@@ -62,13 +87,22 @@ https://jrs-s.net/2018/08/17/zfs-tuning-cheat-sheet/
 
 > We strongly recommend even disks that really do use 512 byte sectors should be set ashift=12 or even ashift=13 for future-proofing.
 
-#### No L2ARC
+> You can split a 1MB file into 256 pieces or use a large 1M box . Your HDD loves the large ones. But reading and writing the whole MB just to change a bit somewhere in the middle is far from efficient. It’s always a trade-off.
+https://forum.level1techs.com/t/zfs-guide-for-starters-and-advanced-users-concepts-pool-config-tuning-troubleshooting/196035
+
+#### To L2ARC or Not?
 > The L2ARC needs system RAM to index it—which means that L2ARC comes at the expense of ARC. Since ARC is an order of magnitude or so faster than L2ARC and uses a much better caching algorithm, you need a rather large and hot working set for L2ARC to become worth having.
 https://klarasystems.com/articles/openzfs-all-about-l2arc/
 
 > Persistent L2ARC’s performance is excellent and is more or less exactly the same as Bcache. You probably won’t get the same write speeds even with a dedicated SLOG, but you get cache compression and in general a smarter cache and you don’t need to lie to ZFS about the layers which is far safer. Your entire array won’t die by the SSD dying either.
 I think the tests show that it’s far better to use L2ARC in this case as ZFS will be on bare metal like it’s designed to be without a underlying filesystem layer beneath it.
 https://forum.level1techs.com/t/a-bcached-zfs-pool-weekend-project-what-how-and-benches/173141/2
+
+> It’s usually a no-brainer to use L2ARC because you can cache so much more data. And you don’t need expensive enterprise stuff or redundancy because it just stores copies of stuff already present on (redundant) data vdevs.
+L2ARC is probably the highest priority when deciding on what vdev to add to the pool, because caching and accelerating reads is generally desired by most people.
+You will find many old guides around ZFS and L2ARC on the internet. Most don’t like L2ARC, but these were often written when L2ARC was some fancy expensive PCIe Accelerator card or very expensive 1st gen 100GB SATA. Just going for more memory was the better deal. This changed with cheap consumer NVMe being sold in supermarkets and gas stations.
+You can add or remove a CACHE at any time.
+https://forum.level1techs.com/t/zfs-guide-for-starters-and-advanced-users-concepts-pool-config-tuning-troubleshooting/196035
 
 - https://wiki.archlinux.org/title/Bcache#Situation:_4_hard_drives_and_1_read_cache_SSD
 - https://www.reddit.com/r/btrfs/comments/ycnocw/recommended_solution_for_caching/
@@ -90,3 +124,6 @@ Various recommendations, from both Perfect Media Server ([src](https://perfectme
 * https://wiki.selfhosted.show/tools/snapraid-btrfs/
 * https://www.maketecheasier.com/the-beginners-guide-to-btrfs/
 * https://wiki.archlinux.org/title/Btrfs
+
+#### Disable atime
+File access time is irrelevant for my use case.
