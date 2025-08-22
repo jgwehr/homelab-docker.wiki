@@ -4,6 +4,11 @@
 * Limine; https://github.com/diegons490/cachyos-limine-theme
 * timeshift install timeshift-autosnap to create a snapshot automatically every time you update.
 
+1. Rank Mirrors
+1. System update
+1. Install Gaming Packages
+
+
 # CachyOS - Solving Errors
 
 1. Boot in a CachyOS live environment. I used a CachyOS install flash drive.
