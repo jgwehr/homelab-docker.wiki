@@ -2,6 +2,7 @@
 * BTRFS
 * Unsecure Boot
 * Limine; https://github.com/diegons490/cachyos-limine-theme
+* timeshift install timeshift-autosnap to create a snapshot automatically every time you update.
 
 # CachyOS - Solving Errors
 
