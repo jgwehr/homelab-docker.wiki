@@ -46,6 +46,94 @@ https://github.com/jgwehr/homelab-docker/wiki/Draft%253A-ZFS-Commands
 
 ## Sanoid
 
+### 1. Install Sanoid
+
+```bash
+sudo apt update
+sudo apt install sanoid
+
+```
+
+This will install both `sanoid` (the snapshotting engine) and `syncoid` (the tool used if you ever want to replicate those snapshots to another machine or drive).
+
+### 2. Configure Sanoid
+
+Sanoid relies on a single configuration file located at `/etc/sanoid/sanoid.conf`.
+
+By default, this file might not exist or might contain a massive example template. Let's create a clean, optimized configuration tailored to your two-drive mirrored pool. Assuming your ZFS pool is named `mypool`, run:
+
+```bash
+sudo nano /etc/sanoid/sanoid.conf
+
+```
+
+Paste the following configuration into the file:
+
+```ini
+# Define the backup policy for your datasets
+[mypool]
+    use_template = production
+    recursive = yes
+
+# Define the "production" template rules
+[template_production]
+    hourly = 24
+    daily = 7
+    weekly = 4
+    monthly = 3
+    yearly = 0
+    autosnap = yes
+    autoprune = yes
+
+```
+
+#### What this configuration means:
+
+* **`[mypool]`**: Tells Sanoid to monitor your primary ZFS pool.
+* **`recursive = yes`**: Sanoid will automatically apply these snapshot rules to your main pool *and any datasets you create inside it* (e.g., `mypool/images`, `mypool/nextcloud`).
+* **Retention Policy**: You will always have the last 24 hours of hourly snapshots, the last 7 days of daily ones, 4 weeks of weekly ones, and 3 months of monthly ones. As new snapshots are taken, Sanoid will automatically prune (delete) the oldest ones to save space.
+
+### 3. Validate Your Configuration
+
+Before turning on automation, verify that Sanoid can see your pool and that your syntax is correct by forcing a manual run:
+
+```bash
+sudo sanoid --take-snapshots --verbose
+
+```
+
+If it runs without errors, check your ZFS snapshots to see them natively in the system:
+
+```bash
+zfs list -t snapshot
+
+```
+
+You should see your first batch of snapshots named something like `mypool@syn_hourly_...`.
+
+### 4. Automate Sanoid with Systemd
+
+When you install Sanoid on Ubuntu, the package automatically sets up a systemd timer to handle the scheduling for you. You just need to make sure it's enabled and running.
+
+Run the following commands:
+
+```bash
+# Enable and start the hourly snapshot timer
+sudo systemctl enable --now sanoid.timer
+
+```
+
+#### Verify it's scheduled:
+
+To confirm that Ubuntu is executing Sanoid regularly, check the status of your systemd timers:
+
+```bash
+systemctl list-timers | grep sanoid
+
+```
+
+You should see `sanoid.timer` listed, showing when it last ran and exactly how many minutes are left until the next hourly execution.
+
 
 # Decisions
 https://github.com/jgwehr/homelab-docker/issues/104
